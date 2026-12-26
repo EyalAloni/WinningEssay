@@ -11,10 +11,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.example.winningessay.R;
 import com.example.winningessay.databinding.FragmentHomeBinding;
-import com.example.winningessay.databinding.FragmentSignUpBinding;
-import com.example.winningessay.ui.auth.SignUpViewModel;
 
 public class HomeFragment extends Fragment {
 

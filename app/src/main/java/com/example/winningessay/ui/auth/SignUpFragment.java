@@ -19,7 +19,7 @@ import com.example.winningessay.databinding.FragmentSignUpBinding;
 public class SignUpFragment extends Fragment {
 
     private FragmentSignUpBinding binding;
-    private SignUpViewModel viewModel;
+    private AuthViewModel viewModel;
 
     public SignUpFragment() {
         // Required empty public constructor
@@ -37,18 +37,24 @@ public class SignUpFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        viewModel = new ViewModelProvider(this).get(SignUpViewModel.class);
+        viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
         viewModel.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
             if(message != null && !message.isEmpty()) {
-                Toast.makeText(getContext(), message, Toast.LENGTH_LONG).show();
+                viewModel.consumeOnError();
+                Toast.makeText(getContext(), message, Toast.LENGTH_LONG).show(); // change
             }
         });
 
-        viewModel.getIsSignUpSuccess().observe(getViewLifecycleOwner(), isSuccess -> {
-            if(isSuccess) {
+        viewModel.getShouldNavigateHome().observe(getViewLifecycleOwner(), shouldNavigate -> {
+            if(shouldNavigate) {
+                viewModel.consumeShouldNavigateHome();
                 Navigation.findNavController(view).navigate(R.id.action_signUpFragment_to_homeFragment);
             }
+        });
+
+        viewModel.getIsLoading().observe(getViewLifecycleOwner(), isLoading -> {
+            binding.btnSignUp.setEnabled(!isLoading);
         });
 
         binding.btnSignUp.setOnClickListener(v -> {
@@ -57,5 +63,15 @@ public class SignUpFragment extends Fragment {
             String input_password = binding.passwordFieldSignUp.getText().toString();
             viewModel.signUp(input_name, input_email, input_password);
         });
+
+        binding.btnNavigateToLoginSignUp.setOnClickListener(v -> {
+            Navigation.findNavController(view).navigate(R.id.action_signUpFragment_to_loginFragment);
+        });
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }
