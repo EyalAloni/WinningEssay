@@ -2,4 +2,8 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="green_primary">#10B981</color>      <!-- ירוק כהה לכפתורים ולבר התחתון -->
+    <color name="green_light_bg">#DFF7E8</color>     <!-- ירוק בהיר לכרטיס ולכפתורי התפריט -->
+    <color name="screen_bg">#F7F9F7</color>          <!-- רקע כללי בהיר למסך -->
+    <color name="border_dark">#1A1A1A</color>        <!-- קו המתאר השחור -->
 </resources>
