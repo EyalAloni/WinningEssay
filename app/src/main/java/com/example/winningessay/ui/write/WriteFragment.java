@@ -29,6 +29,9 @@ public class WriteFragment extends Fragment {
         // Inflate the layout for this fragment
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         return binding.getRoot();
+
+        binding.
+
     }
 
     @Override
@@ -36,5 +39,9 @@ public class WriteFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         viewModel = new ViewModelProvider(this).get(HomeViewModel.class);
+    }
+
+    private void setupHeader(String title, boolean showBack, boolean showTimer, boolean showSignOut) {
+
     }
 }

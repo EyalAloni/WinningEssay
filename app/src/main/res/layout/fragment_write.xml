@@ -5,162 +5,124 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F7F9F7"
-    android:layoutDirection="rtl"
-    tools:context=".ui.write.WriteFragment">
+    android:orientation="vertical">
 
-    <!-- 1. כותרת עליונה: חץ חזרה, כותרת וטיימר -->
-    <ImageButton
-        android:id="@+id/btn_back_write"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="12dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="חזרה"
-        android:src="@android:drawable/ic_media_previous"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="#1A1A1A" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/light_bg"
+        android:elevation="3dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
 
-    <TextView
-        android:id="@+id/tv_write_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="כתיבה"
-        android:textColor="#1A1A1A"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/btn_back_write"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_back_write" />
+        <!-- כפתור חזרה -->
+        <ImageButton
+            android:id="@+id/btn_header_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="חזרה"
+            android:src="@android:drawable/ic_media_previous"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#1A1A1A" />
 
-    <TextView
-        android:id="@+id/tv_timer_write"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
-        android:background="@drawable/bg_pill_green"
-        android:gravity="center"
-        android:paddingStart="14dp"
-        android:paddingTop="6dp"
-        android:paddingEnd="14dp"
-        android:paddingBottom="6dp"
-        android:text="30:00"
+        <!-- כותרת המסך -->
+        <TextView
+            android:id="@+id/sceen_title_home"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="כתיבה"
+            android:textColor="#1A1A1A"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- טיימר -->
+        <TextView
+            android:id="@+id/tv_header_timer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_primary"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="4dp"
+            android:text="30:00"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="373dp"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_card_light_bg"
+        tools:layout_editor_absoluteX="19dp"
+        tools:layout_editor_absoluteY="86dp">
+
+        <TextView
+            android:id="@+id/essay_topic_write"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="גריין החיבור..."
+            tools:layout_editor_absoluteX="268dp"
+            tools:layout_editor_absoluteY="14dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <Button
+        android:id="@+id/btn_submit_write"
+        android:layout_width="375dp"
+        android:layout_height="61dp"
+        android:background="@drawable/bg_card_primary"
+        android:text="הגשה"
         android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/btn_back_write"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_back_write" />
+        android:textSize="20sp"
+        tools:layout_editor_absoluteX="19dp"
+        tools:layout_editor_absoluteY="593dp" />
 
-    <!-- קו הפרדה שחור תואם ל-fragment_home -->
-    <View
-        android:id="@+id/divider_write"
-        android:layout_width="0dp"
-        android:layout_height="3dp"
-        android:layout_marginTop="12dp"
-        android:background="#1A1A1A"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_back_write" />
+    <TextView
+        android:id="@+id/word_count_write"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="0 מילים"
+        tools:layout_editor_absoluteX="183dp"
+        tools:layout_editor_absoluteY="552dp" />
 
-    <!-- תוכן גליל למסכים קטנים או טקסט ארוך -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/scroll_write_content"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="84dp"
-        android:clipToPadding="false"
-        android:fillViewport="true"
-        android:paddingStart="24dp"
-        android:paddingTop="20dp"
-        android:paddingEnd="24dp"
-        android:paddingBottom="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/divider_write">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="373dp"
+        android:layout_height="376dp"
+        android:background="@drawable/bg_card_dashed"
+        tools:layout_editor_absoluteX="20dp"
+        tools:layout_editor_absoluteY="156dp">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+        <ScrollView
+            android:id="@+id/scroll_write"
+            android:layout_width="345dp"
+            android:layout_height="348dp"
+            tools:layout_editor_absoluteX="12dp"
+            tools:layout_editor_absoluteY="16dp">
 
-            <!-- 2. כרטיס נושא החיבור -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/card_topic_write"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_card_green"
-                android:padding="20dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <TextView
-                    android:id="@+id/tv_topic_write"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="start"
-                    android:lineSpacingExtra="4dp"
-                    android:text="טוען נושא לחיבור..."
-                    android:textColor="#1A1A1A"
-                    android:textSize="17sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- 3. תיבת כתיבת החיבור (מסגרת מקווקוות) -->
             <EditText
-                android:id="@+id/et_essay_write"
-                android:layout_width="0dp"
-                android:layout_height="260dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_write_dashed"
-                android:gravity="top|start"
-                android:hint="כתבו כאן..."
-                android:inputType="textMultiLine|textCapSentences"
-                android:lineSpacingExtra="4dp"
-                android:padding="18dp"
-                android:scrollbars="vertical"
-                android:textColor="#1A1A1A"
-                android:textColorHint="#8A948A"
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/card_topic_write" />
-
-            <!-- 4. מונה מילים -->
-            <TextView
-                android:id="@+id/tv_word_count_write"
-                android:layout_width="wrap_content"
+                android:id="@+id/multiline_text_write"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="0 מילים"
-                android:textColor="#1A1A1A"
-                android:textSize="15sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/et_essay_write" />
-
-            <!-- 5. כפתור הגשה -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btn_submit_write"
-                android:layout_width="0dp"
-                android:layout_height="68dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_pill_green"
-                android:text="הגשה"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tv_word_count_write" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.core.widget.NestedScrollView>
+                android:ems="10"
+                android:gravity="start|top"
+                android:inputType="textMultiLine" />
+        </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
