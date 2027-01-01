@@ -7,7 +7,5 @@ public class User {
     private int reminder_minute;
     private long next_essay_available_at;
 
-    public User(String name, String email, String password) {
-        // create the User object
-    }
+    // Generate constructor, getters and setters.
 }

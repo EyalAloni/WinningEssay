@@ -1,4 +1,4 @@
-package com.example.winningessay.ui.browse;
+package com.example.winningessay.ui.essays;
 
 import android.os.Bundle;
 

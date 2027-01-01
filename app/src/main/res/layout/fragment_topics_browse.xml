@@ -7,17 +7,25 @@
     android:background="#F7F9F7"
     android:orientation="vertical">
 
+
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout4"
         android:layout_width="match_parent"
         android:layout_height="64dp"
+        android:layout_marginBottom="17dp"
         android:background="@color/light_bg"
         android:elevation="3dp"
         android:paddingStart="12dp"
-        android:paddingEnd="12dp">
+        android:paddingEnd="12dp"
+        app:layout_constraintBottom_toTopOf="@+id/scroll_write"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <!-- כותרת המסך -->
         <TextView
-            android:id="@+id/sceen_title_topics_browse"
+            android:id="@+id/screen_title_topics_browse"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="עיון"
@@ -31,35 +39,18 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <Button
-        android:id="@+id/btn_submit_write"
-        android:layout_width="183dp"
-        android:layout_height="60dp"
-        android:background="@drawable/bg_card_primary"
-        android:text="חיבורים שבוצעו"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        tools:layout_editor_absoluteX="212dp"
-        tools:layout_editor_absoluteY="81dp" />
-
-    <Button
-        android:id="@+id/btn_submit_write"
-        android:layout_width="183dp"
-        android:layout_height="60dp"
-        android:background="@drawable/bg_card_primary"
-        android:text="טופ ארצי (שבועי)"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        tools:layout_editor_absoluteX="16dp"
-        tools:layout_editor_absoluteY="81dp" />
-
     <ScrollView
         android:id="@+id/scroll_write"
-        android:layout_width="380dp"
-        android:layout_height="465dp"
-        tools:layout_editor_absoluteX="15dp"
-        tools:layout_editor_absoluteY="161dp">
+        android:layout_width="379dp"
+        android:layout_height="569dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="81dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout4">
 
     </ScrollView>
 

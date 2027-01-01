@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".ui.essays.EssayFragment">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/light_bg"
+        android:elevation="3dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <!-- כפתור חזרה -->
+        <ImageButton
+            android:id="@+id/btn_header_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="חזרה"
+            android:src="@android:drawable/ic_media_previous"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#1A1A1A" />
+
+        <!-- כותרת המסך -->
+        <TextView
+            android:id="@+id/screen_title_essay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="חיבור"
+            android:textColor="#1A1A1A"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="108dp"
+        android:layout_height="117dp"
+        android:background="@drawable/bg_card_light_bg"
+        tools:layout_editor_absoluteX="284dp"
+        tools:layout_editor_absoluteY="86dp" >
+
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="72dp"
+            android:layout_height="44dp"
+            android:text="-"
+            android:textAlignment="center"
+            android:textSize="34sp"
+            tools:layout_editor_absoluteX="20dp"
+            tools:layout_editor_absoluteY="48dp" />
+
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="לשון"
+            android:textSize="16sp"
+            tools:layout_editor_absoluteX="41dp"
+            tools:layout_editor_absoluteY="16dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="108dp"
+        android:layout_height="117dp"
+        android:background="@drawable/bg_card_light_bg"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="86dp" >
+
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="72dp"
+            android:layout_height="44dp"
+            android:text="-"
+            android:textAlignment="center"
+            android:textSize="34sp"
+            tools:layout_editor_absoluteX="20dp"
+            tools:layout_editor_absoluteY="48dp" />
+
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="כללי"
+            android:textSize="16sp"
+            tools:layout_editor_absoluteX="39dp"
+            tools:layout_editor_absoluteY="12dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="108dp"
+        android:layout_height="117dp"
+        android:background="@drawable/bg_card_light_bg"
+        tools:layout_editor_absoluteX="151dp"
+        tools:layout_editor_absoluteY="86dp" >
+
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="72dp"
+            android:layout_height="44dp"
+            android:text="-"
+            android:textAlignment="center"
+            android:textSize="34sp"
+            tools:layout_editor_absoluteX="20dp"
+            tools:layout_editor_absoluteY="48dp" />
+
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="תוכן"
+            android:textSize="16sp"
+            tools:layout_editor_absoluteX="38dp"
+            tools:layout_editor_absoluteY="14dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="373dp"
+        android:layout_height="117dp"
+        android:background="@drawable/bg_card_light_bg"
+        tools:layout_editor_absoluteX="19dp"
+        tools:layout_editor_absoluteY="512dp">
+
+        <TextView
+            android:id="@+id/essay_prompt_write"
+            android:layout_width="345dp"
+            android:layout_height="20dp"
+            android:text="משוב ה-AI..."
+            tools:layout_editor_absoluteX="11dp"
+            tools:layout_editor_absoluteY="16dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="373dp"
+        android:layout_height="117dp"
+        android:background="@drawable/bg_card_light_bg"
+        tools:layout_editor_absoluteX="19dp"
+        tools:layout_editor_absoluteY="369dp">
+
+        <TextView
+            android:id="@+id/essay_prompt_write"
+            android:layout_width="345dp"
+            android:layout_height="20dp"
+            android:text="החיבור..."
+            tools:layout_editor_absoluteX="11dp"
+            tools:layout_editor_absoluteY="16dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="373dp"
+        android:layout_height="117dp"
+        android:background="@drawable/bg_card_light_bg"
+        tools:layout_editor_absoluteX="19dp"
+        tools:layout_editor_absoluteY="227dp">
+
+        <TextView
+            android:id="@+id/essay_prompt_write"
+            android:layout_width="345dp"
+            android:layout_height="20dp"
+            android:text="גריין החיבור..."
+            tools:layout_editor_absoluteX="11dp"
+            tools:layout_editor_absoluteY="16dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+

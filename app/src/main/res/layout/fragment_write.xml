@@ -30,7 +30,7 @@
 
         <!-- כותרת המסך -->
         <TextView
-            android:id="@+id/sceen_title_home"
+            android:id="@+id/screen_title_home"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="כתיבה"
@@ -66,18 +66,23 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="373dp"
-        android:layout_height="46dp"
+        android:layout_height="117dp"
         android:background="@drawable/bg_card_light_bg"
         tools:layout_editor_absoluteX="19dp"
         tools:layout_editor_absoluteY="86dp">
 
-        <TextView
-            android:id="@+id/essay_topic_write"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="גריין החיבור..."
-            tools:layout_editor_absoluteX="268dp"
-            tools:layout_editor_absoluteY="14dp" />
+        <ScrollView
+            android:layout_width="348dp"
+            android:layout_height="100dp"
+            tools:layout_editor_absoluteX="12dp"
+            tools:layout_editor_absoluteY="8dp">
+
+            <TextView
+                android:id="@+id/essay_prompt_write"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="גריין החיבור..." />
+        </ScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -102,16 +107,16 @@
         tools:layout_editor_absoluteY="552dp" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="373dp"
-        android:layout_height="376dp"
+        android:layout_width="370dp"
+        android:layout_height="298dp"
         android:background="@drawable/bg_card_dashed"
         tools:layout_editor_absoluteX="20dp"
-        tools:layout_editor_absoluteY="156dp">
+        tools:layout_editor_absoluteY="227dp">
 
         <ScrollView
             android:id="@+id/scroll_write"
-            android:layout_width="345dp"
-            android:layout_height="348dp"
+            android:layout_width="346dp"
+            android:layout_height="269dp"
             tools:layout_editor_absoluteX="12dp"
             tools:layout_editor_absoluteY="16dp">
 

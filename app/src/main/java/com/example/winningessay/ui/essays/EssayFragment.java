@@ -1,4 +1,4 @@
-package com.example.winningessay.ui.browse;
+package com.example.winningessay.ui.essays;
 
 import android.os.Bundle;
 
@@ -12,9 +12,9 @@ import android.view.ViewGroup;
 
 import com.example.winningessay.R;
 
-public class EssaysBrowseFragment extends Fragment {
+public class EssayFragment extends Fragment {
 
-    public EssaysBrowseFragment() {
+    public EssayFragment() {
         // Required empty public constructor
     }
 
@@ -22,7 +22,7 @@ public class EssaysBrowseFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_essays_browse, container, false);
+        return inflater.inflate(R.layout.fragment_essay, container, false);
     }
 
     @Override

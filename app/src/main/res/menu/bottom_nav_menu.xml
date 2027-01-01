@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/baseline_home_24"
+        android:title="בית" />
+    <item
+        android:id="@+id/myEssaysFragment"
+        android:icon="@drawable/outline_article_person_24"
+        android:title="החיבורים שלי" />
+    <item
+        android:id="@+id/topicsBrowseFragment"
+        android:icon="@drawable/outline_assignment_globe_24"
+        android:title="עיון" />
+</menu>

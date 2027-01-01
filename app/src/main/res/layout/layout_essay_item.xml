@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="156dp"
+        android:background="@drawable/bg_card_light_bg"
+        tools:layout_editor_absoluteX="19dp"
+        tools:layout_editor_absoluteY="512dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="113dp"
+            android:layout_height="63dp"
+            android:background="@drawable/bg_card_primary"
+            tools:layout_editor_absoluteX="280dp"
+            tools:layout_editor_absoluteY="77dp">
+
+            <TextView
+                android:id="@+id/textView3"
+                android:layout_width="48dp"
+                android:layout_height="32dp"
+                android:text="-"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                tools:layout_editor_absoluteX="32dp"
+                tools:layout_editor_absoluteY="25dp" />
+
+            <TextView
+                android:id="@+id/textView6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="לשון"
+                android:textColor="@color/white"
+                tools:layout_editor_absoluteX="43dp"
+                tools:layout_editor_absoluteY="6dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="113dp"
+            android:layout_height="63dp"
+            android:background="@drawable/bg_card_primary"
+            tools:layout_editor_absoluteX="16dp"
+            tools:layout_editor_absoluteY="77dp">
+
+            <TextView
+                android:id="@+id/textView3"
+                android:layout_width="48dp"
+                android:layout_height="32dp"
+                android:text="-"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                tools:layout_editor_absoluteX="32dp"
+                tools:layout_editor_absoluteY="25dp" />
+
+            <TextView
+                android:id="@+id/textView6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="כללי"
+                android:textColor="@color/white"
+                tools:layout_editor_absoluteX="43dp"
+                tools:layout_editor_absoluteY="6dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="113dp"
+            android:layout_height="63dp"
+            android:background="@drawable/bg_card_primary"
+            tools:layout_editor_absoluteX="149dp"
+            tools:layout_editor_absoluteY="77dp">
+
+            <TextView
+                android:id="@+id/textView3"
+                android:layout_width="45dp"
+                android:layout_height="32dp"
+                android:text="-"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                tools:layout_editor_absoluteX="34dp"
+                tools:layout_editor_absoluteY="25dp" />
+
+            <TextView
+                android:id="@+id/textView6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="תוכן"
+                android:textColor="@color/white"
+                tools:layout_editor_absoluteX="43dp"
+                tools:layout_editor_absoluteY="6dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/textView9"
+            android:layout_width="375dp"
+            android:layout_height="23dp"
+            android:text="לורם איפסום..."
+            android:textColor="#696969"
+            tools:layout_editor_absoluteX="18dp"
+            tools:layout_editor_absoluteY="44dp" />
+
+        <TextView
+            android:id="@+id/textView10"
+            android:layout_width="374dp"
+            android:layout_height="22dp"
+            android:text="שם המחבר"
+            tools:layout_editor_absoluteX="21dp"
+            tools:layout_editor_absoluteY="16dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>

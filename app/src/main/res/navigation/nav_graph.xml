@@ -6,7 +6,7 @@
     app:startDestination="@id/loginFragment">
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.winningessay.ui.write.HomeFragment"
+        android:name="com.example.winningessay.ui.workspace.HomeFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" />
     <fragment
@@ -41,4 +41,14 @@
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="true" />
     </fragment>
+    <fragment
+        android:id="@+id/myEssaysFragment"
+        android:name="com.example.winningessay.ui.essays.MyEssaysFragment"
+        android:label="fragment_my_essays"
+        tools:layout="@layout/fragment_my_essays"/>
+    <fragment
+        android:id="@+id/topicsBrowseFragment"
+        android:name="com.example.winningessay.ui.essays.TopicsBrowseFragment"
+        android:label="fragment_topics_browse"
+        tools:layout="@layout/fragment_topics_browse"/>
 </navigation>
