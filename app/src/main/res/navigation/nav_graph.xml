@@ -3,12 +3,23 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/loginFragment">
+    app:startDestination="@id/homeFragment">
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.winningessay.ui.workspace.HomeFragment"
+        android:name="com.example.winningessay.ui.home.HomeFragment"
         android:label="fragment_home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_writeFragment"
+            app:destination="@id/writeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_homeFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
     <fragment
         android:id="@+id/signUpFragment"
         android:name="com.example.winningessay.ui.auth.SignUpFragment"
@@ -17,12 +28,12 @@
         <action
             android:id="@+id/action_signUpFragment_to_homeFragment"
             app:destination="@id/homeFragment"
-            app:popUpTo="@id/signUpFragment"
+            app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_signUpFragment_to_loginFragment"
             app:destination="@id/loginFragment"
-            app:popUpTo="@id/signUpFragment"
+            app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
     </fragment>
     <fragment
@@ -33,22 +44,67 @@
         <action
             android:id="@+id/action_loginFragment_to_homeFragment"
             app:destination="@id/homeFragment"
-            app:popUpTo="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_loginFragment_to_signUpFragment"
             app:destination="@id/signUpFragment"
-            app:popUpTo="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
     </fragment>
     <fragment
         android:id="@+id/myEssaysFragment"
-        android:name="com.example.winningessay.ui.essays.MyEssaysFragment"
+        android:name="com.example.winningessay.ui.my_essays.MyEssaysFragment"
         android:label="fragment_my_essays"
-        tools:layout="@layout/fragment_my_essays"/>
+        tools:layout="@layout/fragment_my_essays">
+        <action
+            android:id="@+id/action_myEssaysFragment_to_essayFragment"
+            app:destination="@id/essayFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
     <fragment
         android:id="@+id/topicsBrowseFragment"
-        android:name="com.example.winningessay.ui.essays.TopicsBrowseFragment"
+        android:name="com.example.winningessay.ui.browse.TopicsBrowseFragment"
         android:label="fragment_topics_browse"
-        tools:layout="@layout/fragment_topics_browse"/>
+        tools:layout="@layout/fragment_topics_browse">
+        <action
+            android:id="@+id/action_topicsBrowseFragment_to_essaysBrowseFragment"
+            app:destination="@id/essaysBrowseFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/writeFragment"
+        android:name="com.example.winningessay.ui.home.WriteFragment"
+        android:label="fragment_write"
+        tools:layout="@layout/fragment_write" >
+        <action
+            android:id="@+id/action_writeFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/essayFragment"
+        android:name="com.example.winningessay.ui.essay.EssayFragment"
+        android:label="fragment_essay"
+        tools:layout="@layout/fragment_essay" >
+        <action
+            android:id="@+id/action_essayFragment_to_myEssaysFragment"
+            app:destination="@id/myEssaysFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/essaysBrowseFragment"
+        android:name="com.example.winningessay.ui.browse.EssaysBrowseFragment"
+        android:label="fragment_essays_browse"
+        tools:layout="@layout/fragment_essays_browse">
+        <action
+            android:id="@+id/action_essaysBrowseFragment_to_topicsBrowseFragment"
+            app:destination="@id/topicsBrowseFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
 </navigation>

@@ -58,7 +58,7 @@ public class LoginFragment extends Fragment {
         });
 
         binding.btnLogin.setOnClickListener(v -> {
-            String input_email = binding.emailFieldLogin.getText().toString();
+            String input_email = binding.emailFieldLogin.getText().toString().trim();
             String input_password = binding.passwordFieldLogin.getText().toString();
             viewModel.login(input_email, input_password);
         });
@@ -66,6 +66,7 @@ public class LoginFragment extends Fragment {
         binding.btnNavigateToSignUpLogin.setOnClickListener(v -> {
             Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_signUpFragment);
         });
+
     }
 
     @Override

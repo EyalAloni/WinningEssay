@@ -1,4 +1,4 @@
-package com.example.winningessay.ui.workspace;
+package com.example.winningessay.ui.home;
 
 import androidx.lifecycle.ViewModel;
 

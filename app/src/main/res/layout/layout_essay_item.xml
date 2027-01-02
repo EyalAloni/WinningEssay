@@ -2,116 +2,130 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:orientation="vertical">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- הכרטיסייה הראשית -->
+    <LinearLayout
+        android:id="@+id/essay_item_layout"
         android:layout_width="match_parent"
         android:layout_height="156dp"
         android:background="@drawable/bg_card_light_bg"
-        tools:layout_editor_absoluteX="19dp"
-        tools:layout_editor_absoluteY="512dp">
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="16dp"
+        android:clickable="true"
+        android:focusable="true">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="113dp"
-            android:layout_height="63dp"
-            android:background="@drawable/bg_card_primary"
-            tools:layout_editor_absoluteX="280dp"
-            tools:layout_editor_absoluteY="77dp">
-
-            <TextView
-                android:id="@+id/textView3"
-                android:layout_width="48dp"
-                android:layout_height="32dp"
-                android:text="-"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="24sp"
-                tools:layout_editor_absoluteX="32dp"
-                tools:layout_editor_absoluteY="25dp" />
-
-            <TextView
-                android:id="@+id/textView6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="לשון"
-                android:textColor="@color/white"
-                tools:layout_editor_absoluteX="43dp"
-                tools:layout_editor_absoluteY="6dp" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="113dp"
-            android:layout_height="63dp"
-            android:background="@drawable/bg_card_primary"
-            tools:layout_editor_absoluteX="16dp"
-            tools:layout_editor_absoluteY="77dp">
-
-            <TextView
-                android:id="@+id/textView3"
-                android:layout_width="48dp"
-                android:layout_height="32dp"
-                android:text="-"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="24sp"
-                tools:layout_editor_absoluteX="32dp"
-                tools:layout_editor_absoluteY="25dp" />
-
-            <TextView
-                android:id="@+id/textView6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="כללי"
-                android:textColor="@color/white"
-                tools:layout_editor_absoluteX="43dp"
-                tools:layout_editor_absoluteY="6dp" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="113dp"
-            android:layout_height="63dp"
-            android:background="@drawable/bg_card_primary"
-            tools:layout_editor_absoluteX="149dp"
-            tools:layout_editor_absoluteY="77dp">
-
-            <TextView
-                android:id="@+id/textView3"
-                android:layout_width="45dp"
-                android:layout_height="32dp"
-                android:text="-"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="24sp"
-                tools:layout_editor_absoluteX="34dp"
-                tools:layout_editor_absoluteY="25dp" />
-
-            <TextView
-                android:id="@+id/textView6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="תוכן"
-                android:textColor="@color/white"
-                tools:layout_editor_absoluteX="43dp"
-                tools:layout_editor_absoluteY="6dp" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
+        <!-- שם המחבר -->
         <TextView
-            android:id="@+id/textView9"
-            android:layout_width="375dp"
-            android:layout_height="23dp"
-            android:text="לורם איפסום..."
-            android:textColor="#696969"
-            tools:layout_editor_absoluteX="18dp"
-            tools:layout_editor_absoluteY="44dp" />
-
-        <TextView
-            android:id="@+id/textView10"
-            android:layout_width="374dp"
+            android:id="@+id/author_name_essay_item"
+            android:layout_width="match_parent"
             android:layout_height="22dp"
-            android:text="שם המחבר"
-            tools:layout_editor_absoluteX="21dp"
-            tools:layout_editor_absoluteY="16dp" />
+            android:text="שם המחבר" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- תצוגה מקדימה של החיבור -->
+        <TextView
+            android:id="@+id/writing_preview_essay_item"
+            android:layout_width="match_parent"
+            android:layout_height="23dp"
+            android:layout_marginTop="6dp"
+            android:text="לורם איפסום..."
+            android:textColor="#696969" />
+
+        <!-- שורת כרטיסיות הציונים -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="63dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <!-- כרטיסיית לשון -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_primary"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textView1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="לשון"
+                    android:textColor="@color/white" />
+
+                <TextView
+                    android:id="@+id/score_language_essay_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:text="-"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="24sp" />
+            </LinearLayout>
+
+            <!-- כרטיסיית תוכן -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_primary"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textView3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="תוכן"
+                    android:textColor="@color/white" />
+
+                <TextView
+                    android:id="@+id/score_content_essay_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:text="-"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="24sp" />
+            </LinearLayout>
+
+            <!-- כרטיסיית כללי -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_primary"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textView2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="כללי"
+                    android:textColor="@color/white" />
+
+                <TextView
+                    android:id="@+id/score_general_essay_item"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:text="-"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="24sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
 
 </LinearLayout>

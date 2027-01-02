@@ -9,10 +9,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.navigation.NavController;
+import androidx.navigation.NavGraph;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.example.winningessay.R;
+import com.example.winningessay.firebase.AuthManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -28,11 +30,21 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+
+
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
 
         if (navHostFragment != null) {
             NavController navController = navHostFragment.getNavController();
+
+            NavGraph navGraph = navController.getNavInflater().inflate(R.navigation.nav_graph);
+            if (AuthManager.isUserLoggedIn()) {
+                navGraph.setStartDestination(R.id.homeFragment);
+            } else {
+                navGraph.setStartDestination(R.id.loginFragment);
+            }
+            navController.setGraph(navGraph);
 
             // 1. חיבור אוטומטי של התפריט ל-NavController
             NavigationUI.setupWithNavController(bottomNav, navController);

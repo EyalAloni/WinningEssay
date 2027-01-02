@@ -34,4 +34,12 @@ public class AuthManager {
                         }
                 });
     }
+
+    public static boolean isUserLoggedIn() {
+        return refAuth.getCurrentUser() != null;
+    }
+
+    public static void signOut() {
+        refAuth.signOut();
+    }
 }

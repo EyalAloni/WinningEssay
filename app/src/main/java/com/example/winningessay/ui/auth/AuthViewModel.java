@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.winningessay.firebase.AuthManager;
 import com.example.winningessay.model.User;
+import com.google.firebase.auth.FirebaseUser;
 
 public class AuthViewModel extends ViewModel{
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
@@ -21,8 +22,11 @@ public class AuthViewModel extends ViewModel{
         return isLoading;
     }
 
-
     public void signUp(String name, String email, String password) {
+        if (email == null || email.trim().isEmpty() || password == null || password.isEmpty()) {
+            errorMessage.setValue("נא למלא אימייל וסיסמה");
+            return;
+        }
         if(Boolean.TRUE.equals(isLoading.getValue())) {
             return;
         }
@@ -30,7 +34,7 @@ public class AuthViewModel extends ViewModel{
         AuthManager.signUp(email, password, new AuthManager.AuthCallback() {
             @Override
             public void onSuccess() {
-                User user = new User(name, email, password);
+                //User user = new User(name, email, password);
                 // add user to DB with DatabaseManager
                 // should check if async is ok, or completely remove "isLoading"
                 isLoading.setValue(false);
@@ -46,6 +50,10 @@ public class AuthViewModel extends ViewModel{
     }
 
     public void login(String email, String password) {
+        if (email == null || email.trim().isEmpty() || password == null || password.isEmpty()) {
+            errorMessage.setValue("נא למלא אימייל וסיסמה");
+            return;
+        }
         if(Boolean.TRUE.equals(isLoading.getValue())) {
             return;
         }

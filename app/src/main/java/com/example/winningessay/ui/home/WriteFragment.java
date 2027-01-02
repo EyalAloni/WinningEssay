@@ -1,4 +1,4 @@
-package com.example.winningessay.ui.workspace;
+package com.example.winningessay.ui.home;
 
 import android.os.Bundle;
 
@@ -11,7 +11,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.example.winningessay.databinding.FragmentHomeBinding;
 import com.example.winningessay.databinding.FragmentWriteBinding;
 
 public class WriteFragment extends Fragment {
@@ -43,5 +42,11 @@ public class WriteFragment extends Fragment {
 
     private void setupHeader(String title, boolean showBack, boolean showTimer, boolean showSignOut) {
 
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

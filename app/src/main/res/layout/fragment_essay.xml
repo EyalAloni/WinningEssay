@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".ui.essays.EssayFragment">
-
+    tools:context=".ui.essay.EssayFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
+        android:id="@+id/header_essay"
+        android:layout_width="0dp"
         android:layout_height="64dp"
         android:background="@color/light_bg"
         android:elevation="3dp"
         android:paddingStart="12dp"
-        android:paddingEnd="12dp">
+        android:paddingEnd="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <!-- כפתור חזרה -->
         <ImageButton
             android:id="@+id/btn_header_back"
             android:layout_width="44dp"
@@ -28,7 +30,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:tint="#1A1A1A" />
 
-        <!-- כותרת המסך -->
         <TextView
             android:id="@+id/screen_title_essay"
             android:layout_width="wrap_content"
@@ -44,142 +45,208 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="108dp"
-        android:layout_height="117dp"
-        android:background="@drawable/bg_card_light_bg"
-        tools:layout_editor_absoluteX="284dp"
-        tools:layout_editor_absoluteY="86dp" >
-
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="72dp"
-            android:layout_height="44dp"
-            android:text="-"
-            android:textAlignment="center"
-            android:textSize="34sp"
-            tools:layout_editor_absoluteX="20dp"
-            tools:layout_editor_absoluteY="48dp" />
-
-        <TextView
-            android:id="@+id/textView5"
-            android:layout_width="wrap_content"
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_essay">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="לשון"
-            android:textSize="16sp"
-            tools:layout_editor_absoluteX="41dp"
-            tools:layout_editor_absoluteY="16dp" />
+            android:paddingBottom="24dp">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_score_general"
+                android:layout_width="0dp"
+                android:layout_height="117dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_card_light_bg"
+                app:layout_constraintEnd_toStartOf="@+id/card_score_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="108dp"
-        android:layout_height="117dp"
-        android:background="@drawable/bg_card_light_bg"
-        tools:layout_editor_absoluteX="16dp"
-        tools:layout_editor_absoluteY="86dp" >
+                <TextView
+                    android:id="@+id/TextView3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="כללי"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="72dp"
-            android:layout_height="44dp"
-            android:text="-"
-            android:textAlignment="center"
-            android:textSize="34sp"
-            tools:layout_editor_absoluteX="20dp"
-            tools:layout_editor_absoluteY="48dp" />
+                <TextView
+                    android:id="@+id/score_general_essay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="-"
+                    android:textAlignment="center"
+                    android:textSize="34sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/TextView3" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:id="@+id/textView5"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="כללי"
-            android:textSize="16sp"
-            tools:layout_editor_absoluteX="39dp"
-            tools:layout_editor_absoluteY="12dp" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_score_content"
+                android:layout_width="0dp"
+                android:layout_height="117dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_card_light_bg"
+                app:layout_constraintEnd_toStartOf="@+id/constraintLayout21"
+                app:layout_constraintStart_toEndOf="@+id/card_score_general"
+                app:layout_constraintTop_toTopOf="@+id/card_score_general">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="108dp"
-        android:layout_height="117dp"
-        android:background="@drawable/bg_card_light_bg"
-        tools:layout_editor_absoluteX="151dp"
-        tools:layout_editor_absoluteY="86dp" >
+                <TextView
+                    android:id="@+id/textView2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="תוכן"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="72dp"
-            android:layout_height="44dp"
-            android:text="-"
-            android:textAlignment="center"
-            android:textSize="34sp"
-            tools:layout_editor_absoluteX="20dp"
-            tools:layout_editor_absoluteY="48dp" />
+                <TextView
+                    android:id="@+id/score_content_essay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="-"
+                    android:textAlignment="center"
+                    android:textSize="34sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView2" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:id="@+id/textView5"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="תוכן"
-            android:textSize="16sp"
-            tools:layout_editor_absoluteX="38dp"
-            tools:layout_editor_absoluteY="14dp" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintLayout21"
+                android:layout_width="0dp"
+                android:layout_height="117dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_card_light_bg"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/card_score_content"
+                app:layout_constraintTop_toTopOf="@+id/card_score_general">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="373dp"
-        android:layout_height="117dp"
-        android:background="@drawable/bg_card_light_bg"
-        tools:layout_editor_absoluteX="19dp"
-        tools:layout_editor_absoluteY="512dp">
+                <TextView
+                    android:id="@+id/textView1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="לשון"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/essay_prompt_write"
-            android:layout_width="345dp"
-            android:layout_height="20dp"
-            android:text="משוב ה-AI..."
-            tools:layout_editor_absoluteX="11dp"
-            tools:layout_editor_absoluteY="16dp" />
+                <TextView
+                    android:id="@+id/score_language_essay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="-"
+                    android:textAlignment="center"
+                    android:textSize="34sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView1" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_prompt_essay"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="19dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="19dp"
+                android:background="@drawable/bg_card_light_bg"
+                android:minHeight="117dp"
+                android:paddingBottom="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/card_score_general">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="373dp"
-        android:layout_height="117dp"
-        android:background="@drawable/bg_card_light_bg"
-        tools:layout_editor_absoluteX="19dp"
-        tools:layout_editor_absoluteY="369dp">
+                <TextView
+                    android:id="@+id/prompt_essay"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="12dp"
+                    android:text="גריין החיבור..."
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:id="@+id/essay_prompt_write"
-            android:layout_width="345dp"
-            android:layout_height="20dp"
-            android:text="החיבור..."
-            tools:layout_editor_absoluteX="11dp"
-            tools:layout_editor_absoluteY="16dp" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_text_essay"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="19dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="19dp"
+                android:background="@drawable/bg_card_light_bg"
+                android:minHeight="117dp"
+                android:paddingBottom="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/card_prompt_essay">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/text_essay"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="12dp"
+                    android:text="החיבור..."
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="373dp"
-        android:layout_height="117dp"
-        android:background="@drawable/bg_card_light_bg"
-        tools:layout_editor_absoluteX="19dp"
-        tools:layout_editor_absoluteY="227dp">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_ai_feedback_essay"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="19dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="19dp"
+                android:background="@drawable/bg_card_light_bg"
+                android:minHeight="117dp"
+                android:paddingBottom="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/card_text_essay">
 
-        <TextView
-            android:id="@+id/essay_prompt_write"
-            android:layout_width="345dp"
-            android:layout_height="20dp"
-            android:text="גריין החיבור..."
-            tools:layout_editor_absoluteX="11dp"
-            tools:layout_editor_absoluteY="16dp" />
+                <TextView
+                    android:id="@+id/ai_feedback_essay"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="12dp"
+                    android:text="משוב ה-AI..."
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-

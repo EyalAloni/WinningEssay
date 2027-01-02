@@ -1,4 +1,4 @@
-package com.example.winningessay.ui.essays;
+package com.example.winningessay.ui.browse;
 
 import android.os.Bundle;
 
@@ -11,14 +11,15 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.winningessay.R;
-import com.example.winningessay.databinding.FragmentHomeBinding;
-import com.example.winningessay.databinding.FragmentMyEssaysBinding;
+import com.example.winningessay.databinding.FragmentLoginBinding;
+import com.example.winningessay.databinding.FragmentTopicsBrowseBinding;
 
-public class MyEssaysFragment extends Fragment {
 
-    private FragmentMyEssaysBinding binding;
+public class TopicsBrowseFragment extends Fragment {
 
-    public MyEssaysFragment() {
+    private FragmentTopicsBrowseBinding binding;
+
+    public TopicsBrowseFragment() {
         // Required empty public constructor
     }
 
@@ -26,12 +27,18 @@ public class MyEssaysFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        binding = FragmentMyEssaysBinding.inflate(inflater, container, false);
+        binding = FragmentTopicsBrowseBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }
